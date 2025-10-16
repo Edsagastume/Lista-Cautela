@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de cautela Interna</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Lista de Cautela Interna</h1>
+        <div class="user-info">
+            <span id="loggedInUser"></span>
+            <button id="logoutButton">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Buscar por Nombre, DUI, NIT o Pasaporte...">
+            <button id="searchButton">Buscar</button>
+        </div>
+
+        <div id="searchResults" class="results-container">
+            </div>
+
+        <p id="searchMessage" class="info-message"></p>
+
+        <div class="admin-section" id="adminSection" style="display: none;">
+            <h2>Administración de Lista</h2>
+            <form id="personForm">
+                <div class="input-group">
+                    <label for="personName">Nombre:</label>
+                    <input type="text" id="personName" required>
+                </div>
+                <div class="input-group">
+                    <label for="personDui">DUI (Opcional):</label>
+                    <input type="text" id="personDui" pattern="\d{8}-\d{1}" title="Formato: 12345678-9">
+                </div>
+                <div class="input-group">
+                    <label for="personNit">NIT (Opcional):</label>
+                    <input type="text" id="personNit" pattern="\d{4}-\d{6}-\d{3}-\d{1}" title="Formato: 0000-000000-000-0">
+                </div>
+                <div class="input-group">
+                    <label for="personPassport">Pasaporte (Opcional):</label>
+                    <input type="text" id="personPassport">
+                </div>
+                <div class="input-group">
+                    <label for="personComment">Comentario de Oficialía:</label>
+                    <textarea id="personComment" rows="4"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="personLink">Link de Referencia (Página Web):</label>
+                    <input type="url" id="personLink" placeholder="http://ejemplo.com">
+                </div>
+                <button type="submit">Guardar Persona</button>
+                <p id="personFormMessage" class="info-message"></p>
+            </form>
+        </div>
+
+        <div id="detailsModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3>Detalles de la Persona</h3>
+                <div id="modalDetails">
+                    </div>
+                <button id="validateButton">Validar Coincidencia</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

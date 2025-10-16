@@ -1,0 +1,275 @@
+/* Estilos Generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura de la ventana */
+}
+
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    flex-grow: 1; /* Permite que el contenedor principal ocupe el espacio restante */
+}
+
+/* Estilos para la Página de Login */
+.login-container {
+    width: 300px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #00b33c;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error-message {
+    color: #dc3545;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.info-message {
+    color: #28a745;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+
+/* Estilos para el Encabezado (Header) */
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-info span {
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.user-info button {
+    background-color: #dc3545;
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+.user-info button:hover {
+    background-color: #c82333;
+}
+
+/* Estilos para la Sección de Búsqueda */
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-section input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+/* Estilos para los Resultados de la Búsqueda */
+.results-container {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.person-card {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.person-info h3 {
+    margin: 0 0 5px 0;
+    color: #0056b3;
+}
+
+.person-info p {
+    margin: 3px 0;
+    font-size: 0.9em;
+}
+
+.person-actions button {
+    margin-left: 10px;
+    padding: 8px 12px;
+    font-size: 0.9em;
+}
+
+/* Estilos para el Modal */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Permanece en su lugar incluso al desplazarse */
+    z-index: 1; /* Se sitúa por encima de todo lo demás */
+    left: 0;
+    top: 0;
+    width: 100%; /* Ancho completo */
+    height: 100%; /* Alto completo */
+    overflow: auto; /* Habilita el scroll si es necesario */
+    background-color: rgba(0,0,0,0.4); /* Fondo semi-transparente */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Ancho del modal */
+    max-width: 500px; /* Ancho máximo */
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h3 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+#modalDetails p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+#validateButton {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* Estilos para la Sección de Administración */
+.admin-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.admin-section h2 {
+    color: #007bff;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.admin-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-section .input-group input[type="text"],
+.admin-section .input-group input[type="url"],
+.admin-section .input-group textarea {
+    width: calc(100% - 22px); /* Ajuste para padding y border */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box; /* Incluir padding y border en el width */
+}
+
+.admin-section .input-group textarea {
+    resize: vertical; /* Permite redimensionar verticalmente */
+}
+
+.admin-section button[type="submit"] {
+    background-color: #28a745; /* Botón verde para guardar */
+}
+
+.admin-section button[type="submit"]:hover {
+    background-color: #218838;
+}
+
